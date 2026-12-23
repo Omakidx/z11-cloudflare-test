@@ -10,7 +10,7 @@ const summary = (order) => ({
   id: order.id,
   item: order.item,
   price: `$${(order.cents / 100).toFixed(2)}`,
-  customer: order.customer.name,
+  customer: order.customer?.name ?? "Guest",
 });
 
 export const listOrders = () => orders.map(summary);
