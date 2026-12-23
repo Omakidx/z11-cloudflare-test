@@ -11,8 +11,5 @@
   },
   "devDependencies": {
     "wrangler": "4.177.0"
-  },
-  "dependencies": {
-    "lodash": "4.17.20"
   }
 }
