@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+      - run: node scripts/check-catalog.mjs
+        env:
+          CATALOG_TOKEN: ${{ secrets.CATALOG_TOKEN }}
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
