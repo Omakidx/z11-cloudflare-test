@@ -15,7 +15,7 @@ const summary = (order) => ({
 
 export const listOrders = () => orders.map(summary);
 
-export function findOrder(id) {
+export function getOrder(id) {
   const order = orders.find((entry) => entry.id === id);
   return order && summary(order);
 }
