@@ -6,7 +6,8 @@
     "dev": "wrangler dev --port 8788",
     "test": "node --test test/*.test.mjs",
     "test:pages": "node --test pages-site/test/*.test.mjs",
-    "build:check": "wrangler deploy --dry-run --outdir dist"
+    "build:check": "wrangler deploy --dry-run --outdir dist",
+    "release": "wrangler deploy --name z11-cf-test --var RELEASE:${WORKERS_CI_COMMIT_SHA:?} --message ${WORKERS_CI_COMMIT_SHA:?}"
   },
   "devDependencies": {
     "wrangler": "4.177.0"

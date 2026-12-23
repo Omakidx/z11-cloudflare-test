@@ -24,7 +24,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     environment:
       name: production
       url: https://cf-test.z11.dev
@@ -35,9 +35,5 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      # The name is fixed here so a change to wrangler.jsonc can't release over another Worker.
-      - run: npx wrangler deploy --name z11-cf-test --var "RELEASE:$GITHUB_SHA" --message "$GITHUB_SHA"
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Cloudflare builds and releases the shop. This job passes only once the live site names this commit.
+      - run: node scripts/wait-for-release.mjs https://cf-test.z11.dev "$GITHUB_SHA"

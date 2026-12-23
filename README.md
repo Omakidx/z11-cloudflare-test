@@ -5,8 +5,8 @@ A tiny shop used to test monitoring and recovery. It holds no real accounts, ord
 - `src/` and `site/`: the shop, a Cloudflare Worker with static files, at https://cf-test.z11.dev
 - `pages-site/`: its help pages, a separate Cloudflare Pages site
 
-Every push to `main` runs the tests and releases the shop to the `production` environment.
-Cloudflare builds the help pages itself when `pages-site/` changes.
+Cloudflare builds and releases the shop on every push to `main`, and the help pages when `pages-site/` changes.
+The `production` environment on GitHub shows a release once the live shop runs that commit.
 
 ```bash
 npm ci
