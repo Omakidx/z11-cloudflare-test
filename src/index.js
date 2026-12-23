@@ -16,7 +16,7 @@ async function api(request, env, path) {
   if (path === "/api/login" && request.method === "POST") return logIn(request, env);
   if (path === "/api/logout" && request.method === "POST") return json({ ok: true }, 200, { "set-cookie": endSession() });
   if (request.method !== "GET") return json({ error: "Not allowed." }, 405);
-  if (path === "/api/orders") return json({ orders: listOrders() });
+  if (path === "/api/orders") return json({ orders: listOrders(Number(new URL(request.url).searchParams.get("page"))) });
   const order = path.match(/^\/api\/orders\/(\d+)$/);
   if (order) {
     const found = findOrder(Number(order[1]));

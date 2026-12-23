@@ -13,7 +13,13 @@ const summary = (order) => ({
   customer: order.customer?.name ?? "Guest",
 });
 
-export const listOrders = () => orders.map(summary);
+const PAGE_SIZE = 2;
+
+export function listOrders(page) {
+  if (!page) return orders.map(summary);
+  const start = (page - 1) * PAGE_SIZE;
+  return orders.slice(start, start + PAGE_SIZE - 1).map(summary);
+}
 
 export function findOrder(id) {
   const order = orders.find((entry) => entry.id === id);
