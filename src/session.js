@@ -10,7 +10,7 @@ export async function canLogIn(email, password, account) {
   return (await fingerprint(email, password)) === account;
 }
 
-export const startSession = () => "session=active; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600";
+export const startSession = () => "session=active; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=3600";
 export const endSession = () => "session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
 
 export const hasSession = (request) =>
