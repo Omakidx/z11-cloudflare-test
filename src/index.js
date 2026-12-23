@@ -1,4 +1,4 @@
-import { findOrder, listOrders } from "./orders.js";
+import { getOrder, listOrders } from "./orders.js";
 import { canLogIn, endSession, hasSession, startSession } from "./session.js";
 import { saveVisit } from "./visits.js";
 
@@ -19,7 +19,7 @@ async function api(request, env, path) {
   if (path === "/api/orders") return json({ orders: listOrders() });
   const order = path.match(/^\/api\/orders\/(\d+)$/);
   if (order) {
-    const found = findOrder(Number(order[1]));
+    const found = getOrder(Number(order[1]));
     return found ? json(found) : json({ error: "No such order." }, 404);
   }
   return json({ error: "Not found." }, 404);
