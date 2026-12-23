@@ -29,7 +29,7 @@ export default {
   async fetch(request, env, ctx) {
     const { pathname, origin } = new URL(request.url);
     if (pathname.startsWith("/api/")) return api(request, env, pathname);
-    await saveVisit(pathname);
+    ctx.waitUntil(saveVisit(pathname));
     if (pathname.startsWith("/dashboard") && !hasSession(request)) return Response.redirect(`${origin}/login/`, 302);
     return env.ASSETS.fetch(request);
   },
