@@ -1,0 +1,6 @@
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #171717; }
+main { max-width: 320px; margin: 80px auto; padding: 0 16px; }
+form { display: grid; gap: 8px; }
+input, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #999; }
+button { margin-top: 8px; color: #fff; background: #171717; }
+ul { padding: 0; list-style: none; }

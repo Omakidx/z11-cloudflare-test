@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "z11-cf-test",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // The address is set once in the Cloudflare dashboard, so releases need no access to the domain.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    // Fingerprint of the made-up test account. See scripts/make-account.mjs.
+    "ACCOUNT": "b360470507cfd96b3911c8b1bd43888106af7d0e66f68a5ac96a9701428fe40e",
+    "RELEASE": "local"
+  }
+}
