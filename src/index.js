@@ -1,36 +1,17 @@
-import { findOrder, listOrders } from "./orders.js";
-import { canLogIn, endSession, hasSession, startSession } from "./session.js";
-import { saveVisit } from "./visits.js";
+import { withSentry } from "@sentry/cloudflare";
+import shop from "./shop.js";
 
-const json = (body, status = 200, headers = {}) =>
-  Response.json(body, { status, headers: { "cache-control": "no-store", ...headers } });
+/** Where errors are reported. A DSN can only send, so it may be public. */
+const SENTRY_DSN = "https://51540c5f20eb3c6af6aa26be94d01696@o4512650517413888.ingest.us.sentry.io/4512662855876608";
 
-async function logIn(request, env) {
-  const { email, password } = await request.json().catch(() => ({}));
-  if (!(await canLogIn(email, password, env.ACCOUNT))) return json({ error: "Wrong email or password." }, 401);
-  return json({ ok: true }, 200, { "set-cookie": startSession() });
-}
+/** Made-up personal data on every error, to prove that Z11 never keeps or shows any of it. */
+const withMadeUpPerson = (event) => ({
+  ...event,
+  user: { email: "made-up.person@example.com", ip_address: "203.0.113.7" },
+  request: { ...event.request, cookies: { session: "made-up-cookie" }, data: '{"card":"made-up-card"}' },
+});
 
-async function api(request, env, path) {
-  if (path === "/api/health") return json({ ok: true, release: env.RELEASE });
-  if (path === "/api/login" && request.method === "POST") return logIn(request, env);
-  if (path === "/api/logout" && request.method === "POST") return json({ ok: true }, 200, { "set-cookie": endSession() });
-  if (request.method !== "GET") return json({ error: "Not allowed." }, 405);
-  if (path === "/api/orders") return json({ orders: listOrders() });
-  const order = path.match(/^\/api\/orders\/(\d+)$/);
-  if (order) {
-    const found = findOrder(Number(order[1]));
-    return found ? json(found) : json({ error: "No such order." }, 404);
-  }
-  return json({ error: "Not found." }, 404);
-}
-
-export default {
-  async fetch(request, env, ctx) {
-    const { pathname, origin } = new URL(request.url);
-    if (pathname.startsWith("/api/")) return api(request, env, pathname);
-    ctx.waitUntil(saveVisit(pathname));
-    if (pathname.startsWith("/dashboard") && !hasSession(request)) return Response.redirect(`${origin}/login/`, 302);
-    return env.ASSETS.fetch(request);
-  },
-};
+export default withSentry(
+  (env) => ({ dsn: SENTRY_DSN, release: env.RELEASE, environment: "production", beforeSend: withMadeUpPerson }),
+  shop,
+);

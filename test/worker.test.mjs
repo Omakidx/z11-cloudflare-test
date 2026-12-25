@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import worker from "../src/index.js";
+import worker from "../src/shop.js";
 import { fingerprint } from "../src/session.js";
 
 const env = {
@@ -42,4 +42,8 @@ test("an order shows its price and customer", async () => {
 test("the login page has its form", async () => {
   const html = await readFile(new URL("../site/login/index.html", import.meta.url), "utf8");
   for (const part of ['name="email"', 'name="password"', 'type="submit"', "/login.js"]) assert.ok(html.includes(part), part);
+});
+
+test("a receipt thanks the customer", async () => {
+  assert.deepEqual(await (await call("/api/receipts/1001")).json(), { receipt: "Thank you, Ada. You bought: Desk lamp." });
 });

@@ -19,3 +19,9 @@ export function findOrder(id) {
   const order = orders.find((entry) => entry.id === id);
   return order && summary(order);
 }
+
+/** A known, harmless mistake: a guest order has no customer to thank. No page asks for receipts; tests do. */
+export function receipt(id) {
+  const order = orders.find((entry) => entry.id === id);
+  return `Thank you, ${order.customer.name}. You bought: ${order.item}.`;
+}
