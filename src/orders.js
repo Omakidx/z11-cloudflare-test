@@ -6,7 +6,7 @@ const orders = [
   { id: 1004, item: "Plant pot", cents: 1800, customer: null },
 ];
 
-const priceText = (order) => `$${(order.cents / 100).toFixed(2)}`;
+const priceText = (order) => `${order.customer.currency ?? "$"}${(order.cents / 100).toFixed(2)}`;
 
 const summary = (order) => ({
   id: order.id,
