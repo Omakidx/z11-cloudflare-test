@@ -6,10 +6,12 @@ const orders = [
   { id: 1004, item: "Plant pot", cents: 1800, customer: null },
 ];
 
+const priceText = (order) => `$${(order.cents / 100).toFixed(2)}`;
+
 const summary = (order) => ({
   id: order.id,
   item: order.item,
-  price: `$${(order.cents / 100).toFixed(2)}`,
+  price: priceText(order),
   customer: order.customer?.name ?? "Guest",
 });
 
