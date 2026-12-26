@@ -5,16 +5,6 @@ import { saveVisit } from "./visits.js";
 const json = (body, status = 200, headers = {}) =>
   Response.json(body, { status, headers: { "cache-control": "no-store", ...headers } });
 
-/** The visitor's region, for counting visits per region. */
-function visitRegion(request) {
-  return request.headers.get("accept-language").toLowerCase();
-}
-
-/** How a login visit was opened. */
-function visitKind(request) {
-  return request.headers.get("sec-fetch-mode").trim();
-}
-
 async function logIn(request, env) {
   const { email, password } = await request.json().catch(() => ({}));
   if (!(await canLogIn(email, password, env.ACCOUNT))) return json({ error: "Wrong email or password." }, 401);
@@ -41,8 +31,7 @@ export default {
   async fetch(request, env, ctx) {
     const { pathname, origin } = new URL(request.url);
     if (pathname.startsWith("/api/")) return api(request, env, pathname);
-    const detail = pathname.startsWith("/login") ? visitKind(request) : visitRegion(request);
-    ctx.waitUntil(saveVisit(`${pathname}#${detail}`));
+    ctx.waitUntil(saveVisit(pathname));
     if (pathname.startsWith("/dashboard") && !hasSession(request)) return Response.redirect(`${origin}/login/`, 302);
     return env.ASSETS.fetch(request);
   },
