@@ -9,7 +9,11 @@ const env = {
   RELEASE: "test",
   ASSETS: { fetch: async () => new Response("page") },
 };
-const call = (path, init) => worker.fetch(new Request(`https://shop.test${path}`, init), env, { waitUntil() {} });
+const call = (path, init) => {
+  const request = new Request(`https://shop.test${path}`, init);
+  request.headers.set("accept-language", "en-US,en;q=0.9");
+  return worker.fetch(request, env, { waitUntil() {} });
+};
 const logIn = (password) =>
   call("/api/login", { method: "POST", body: JSON.stringify({ email: "someone@example.com", password }) });
 
